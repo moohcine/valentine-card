@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/moohcine/valentine-card/static/css/main.79e571ab.css",
+    "main.js": "/moohcine/valentine-card/static/js/main.f3bd3ed9.js",
+    "static/js/453.8c2f951c.chunk.js": "/moohcine/valentine-card/static/js/453.8c2f951c.chunk.js",
+    "index.html": "/moohcine/valentine-card/index.html",
+    "main.79e571ab.css.map": "/moohcine/valentine-card/static/css/main.79e571ab.css.map",
+    "main.f3bd3ed9.js.map": "/moohcine/valentine-card/static/js/main.f3bd3ed9.js.map",
+    "453.8c2f951c.chunk.js.map": "/moohcine/valentine-card/static/js/453.8c2f951c.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.79e571ab.css",
+    "static/js/main.f3bd3ed9.js"
+  ]
+}
