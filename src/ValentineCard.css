@@ -1,0 +1,197 @@
+/* ValentineCard.css — refactor: variables, accessibility, reduced motion, responsive sizing */
+
+:root{
+  --bg-1: #ff9a9e;
+  --bg-2: #fad0c4;
+  --accent-1: #ff6b6b;
+  --accent-2: #ff8e8e;
+  --accent-3: #ff4444;
+  --soft-pink: #ffe6e6;
+  --shadow: rgba(255,105,135,0.30);
+  --card-radius: 1.875rem; /* 30px */
+  --card-padding: clamp(1rem, 2.5vw, 2rem);
+  --max-width: 900px;
+  --transition: 300ms;
+}
+
+/* Layout */
+.valentine-container {
+  background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 4vw, 3rem);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #3a2730;
+  overflow: hidden;
+}
+
+/* Floating hearts (performant + accessible) */
+.floating-hearts{
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+
+.floating-heart{
+  position: absolute;
+  bottom: -6vh;
+  animation: float var(--float-duration, 6s) linear infinite;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+@keyframes float{
+  0%{ transform: translateY(0) rotate(0deg); opacity: 0; }
+  8%{ opacity: .85; }
+  100%{ transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+/* Card */
+.valentine-card{
+  width: min(95%, var(--max-width));
+  padding: var(--card-padding);
+  background: rgba(255,255,255,0.90);
+  backdrop-filter: blur(8px);
+  border-radius: var(--card-radius);
+  box-shadow: 0 20px 60px var(--shadow);
+  transition: transform var(--transition) ease, box-shadow var(--transition) ease;
+  position: relative;
+  z-index: 2;
+  overflow: visible; /* allow oversized "Yes" button to scale beyond card */
+}
+
+.valentine-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 30px 80px rgba(255,105,135,0.35);
+}
+
+/* Card front / entrance */
+.card-front{ animation: fadeIn 600ms cubic-bezier(.22,.9,.33,1) both; }
+
+.romantic-title{
+  background: linear-gradient(45deg, var(--accent-1), var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+  line-height: 1.05;
+  margin: 0;
+}
+
+.heart-icon{
+  display: inline-block;
+  transform-origin: center center;
+  will-change: transform;
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat{
+  0%{ transform: scale(1); }
+  25%{ transform: scale(1.12); }
+  45%{ transform: scale(1); }
+  65%{ transform: scale(1.08); }
+  100%{ transform: scale(1); }
+}
+
+/* Buttons (accessible & consistent) */
+.open-card-btn{
+  background: linear-gradient(45deg, var(--accent-1), var(--accent-2));
+  border: none;
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  transition: transform var(--transition) ease, box-shadow var(--transition) ease;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(255,107,107,0.18);
+}
+
+.open-card-btn:hover{ transform: scale(1.03); }
+.open-card-btn:active{ transform: scale(.99); }
+.open-card-btn:focus-visible{
+  outline: 3px solid rgba(255,107,107,0.20);
+  outline-offset: 4px;
+}
+
+/* Card Inside */
+.card-inside{ background: linear-gradient(135deg, #fff5f5 0%, var(--soft-pink) 100%); position: relative; }
+
+.bg-light-pink{ background: rgba(255,230,230,0.8); border: 2px solid #ffb6b6; }
+
+.greeting-message{ color: var(--accent-1); font-weight: 600; font-size: clamp(1.25rem, 2.5vw, 2rem); text-shadow: 0 2px 6px rgba(255,107,107,0.12); }
+
+.love-quote{ border-left: 5px solid var(--accent-1); background: #fff; padding: .75rem 1rem; }
+
+/* Message cards */
+.message-card{ transition: transform var(--transition) ease, box-shadow var(--transition) ease, border-color var(--transition) ease; border-left: 4px solid transparent; cursor: pointer; }
+.message-card:hover, .message-card:focus{ transform: translateY(-3px); border-left-color: var(--accent-1); box-shadow: 0 10px 20px rgba(255,107,107,0.12); }
+
+.heart-small{ font-size: 1.2rem; animation: heartbeat 1.5s ease-in-out infinite; }
+
+/* Love meter */
+.love-meter{ border-radius: 30px; background: var(--soft-pink); padding: .25rem; }
+.love-meter .progress-bar{ background: linear-gradient(45deg, var(--accent-1), var(--accent-3)); border-radius: 999px; font-weight: 600; font-size: 1rem; }
+
+/* Photo frame */
+.polaroid{ border-radius: 15px; transition: transform 260ms ease; }
+.polaroid:hover{ transform: rotate(2deg) scale(1.03); }
+.photo-placeholder{ border-radius: 10px; background: linear-gradient(135deg, #ffe6e6, #ffd9d9); width: 180px; height: 180px; aspect-ratio: 1/1; display: block; object-fit: cover; }
+
+/* Interactive buttons */
+.interactive-buttons .btn{ width: 3.5rem; height: 3.5rem; display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; transition: transform var(--transition) ease, background var(--transition) ease, color var(--transition) ease; border: 2px solid var(--accent-1); background: #fff; color: var(--accent-1); border-radius: 0.5rem; cursor: pointer; }
+.interactive-buttons .btn:hover{ transform: scale(1.08) rotate(3deg); background: var(--accent-1); color: #fff; box-shadow: 0 10px 20px rgba(255,107,107,0.18); }
+.interactive-buttons .btn:focus-visible{ outline: 3px solid rgba(255,107,107,0.18); outline-offset: 3px; }
+
+/* Valentine question -> Yes/No buttons */
+.valentine-question{ position: relative; overflow: visible; }
+.valentine-question h3{ font-size: clamp(1.25rem, 2.5vw, 1.75rem); margin: 0 0 .75rem; color: var(--accent-1); }
+.valentine-question .btn-yes{ transform-origin: center; will-change: transform; z-index: 5; box-shadow: 0 8px 24px rgba(255,107,107,0.12); font-weight: 700; }
+.valentine-question .btn-no{ cursor: pointer; }
+
+/* small label pop (doesn't conflict with inline transform scale) */
+.yes-label{ display: inline-block; transform-origin: center; }
+.yes-label.pop{ animation: pop-label 560ms cubic-bezier(.2,.9,.3,1); }
+@keyframes pop-label{ 0%{ transform: scale(1); } 35%{ transform: scale(1.3); } 70%{ transform: scale(.98); } 100%{ transform: scale(1); } }
+
+/* extra visual for Yes while celebrating (glow) */
+.btn-yes.yes-effect{ box-shadow: 0 18px 48px rgba(255,90,110,0.18), 0 6px 18px rgba(255,100,120,0.10); }
+
+/* burst hearts */
+.burst-container{ position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+.question-heart{ position: absolute; transform-origin: center; will-change: transform, opacity; animation-name: burst; animation-timing-function: cubic-bezier(.2,.9,.3,1); animation-fill-mode: forwards; }
+@keyframes burst{ 0%{ transform: translateY(0) scale(.6) rotate(0deg); opacity: 1; } 100%{ transform: translateY(-120px) scale(1.1) rotate(360deg); opacity: 0; } }
+
+
+/* Footer */
+.love-signature{ font-size: 1.25rem; font-weight: 600; background: linear-gradient(45deg, var(--accent-1), var(--accent-3)); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; }
+
+/* Animations */
+@keyframes fadeIn{ from{ opacity: 0; transform: translateY(20px); } to{ opacity: 1; transform: translateY(0); } }
+
+/* Responsive tweaks */
+@media (max-width: 768px){ .romantic-title{ font-size: clamp(1.25rem, 6vw, 2rem); } .greeting-message{ font-size: 1.25rem; } .interactive-buttons .btn{ width: 3rem; height: 3rem; font-size: 1rem; } .photo-placeholder{ width: 150px; height: 150px; } .valentine-card{ padding: clamp(.75rem, 4vw, 1.25rem); } }
+
+/* Decorative backdrop */
+.valentine-card::before{ content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.3) 1px, transparent 1px); background-size: 50px 50px; opacity: 0.08; pointer-events: none; animation: sparkle 20s linear infinite; }
+@keyframes sparkle{ to{ transform: rotate(360deg); } }
+
+/* Accessibility: respect user preferences */
+@media (prefers-reduced-motion: reduce){ .floating-heart, .heart-icon, .valentine-card::before, .polaroid, .interactive-buttons .btn{ animation: none !important; transition: none !important; } }
+
+/* Utility */
+/* Result overlay */
+.result-overlay{ position: absolute; inset: 0; display:flex; align-items:center; justify-content:center; z-index:999; pointer-events:auto; background: rgba(0,0,0,0.28); backdrop-filter: blur(4px); }
+.result-message{ display:inline-block; padding:1rem 2rem; border-radius:1rem; text-align:center; }
+.result-message .big-text{ background: linear-gradient(45deg, var(--accent-1), var(--accent-3)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-weight:900; font-size: clamp(2.5rem, 10vw, 6rem); line-height:1; text-shadow: 0 10px 30px rgba(255,80,110,0.18); animation: result-pop 900ms cubic-bezier(.16,.98,.6,1) both, result-pulse 2400ms 900ms ease-in-out infinite; }
+@keyframes result-pop{ 0%{ transform: scale(.6) rotate(-6deg); opacity:0; filter: blur(4px);} 60%{ transform: scale(1.05) rotate(2deg); opacity:1; filter: blur(0);} 100%{ transform: scale(1) rotate(0); opacity:1; }}
+@keyframes result-pulse{ 0%{ transform: scale(1); }50%{ transform: scale(1.03);}100%{ transform: scale(1);} }
+@media (prefers-reduced-motion: reduce){ .result-message .big-text{ animation: none; } }
+
+.sr-only{ position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
